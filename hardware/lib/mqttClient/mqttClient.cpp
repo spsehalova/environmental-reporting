@@ -47,7 +47,7 @@ bool mqttEnsureConnected(const char *clientId, const char *user, const char *pas
 	return connected;
 }
 
-void publishSensorData(const char *topic) {
+void publishSensorData(const char *topic, const NoiseStats &noise) {
 	Serial.printf("Publishing sensor data to MQTT topic '%s'...\n", topic);
 	StaticJsonDocument<768> doc;
 	doc["temperature"] = bsecEnv.temperature;
@@ -62,7 +62,8 @@ void publishSensorData(const char *topic) {
 	doc["gas_percentage"] = bsecEnv.gasPercentage;
 	doc["warming_up"] = bsecWarmup;
 	doc["lux"] = getLuxReading();
-	doc["noise_db_rel"] = readNoiseLevel();
+	doc["noise_leq_dba"] = noise.leqDbA;
+	doc["noise_lmax_dba"] = noise.lmaxDbA;
 	doc["pm1_0_ugm3"] = sen63cReadings.pm1_0;
 	doc["pm2_5_ugm3"] = sen63cReadings.pm2_5;
 	doc["pm4_0_ugm3"] = sen63cReadings.pm4_0;

@@ -1,6 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <PubSubClient.h>
+#include "noiseLevels.h"
 
 extern PubSubClient mqttClient;
 
@@ -15,6 +16,6 @@ String buildMqttTopic(const char *prefix, const char *stationId, const char *typ
 bool mqttEnsureConnected(const char *clientId, const char *user = nullptr,
 						  const char *pass = nullptr);
 
-void publishSensorData(const char *topic);
+void publishSensorData(const char *topic, const NoiseStats &noise);
 
 void publishHeartbeat(const char *topic, const char *stationId);

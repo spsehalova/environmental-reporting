@@ -26,5 +26,8 @@ void readSEN63C() {
 	sen63c.readMeasuredValues(sen63cReadings.pm1_0, sen63cReadings.pm2_5,
 							   sen63cReadings.pm4_0, sen63cReadings.pm10_0,
 							   humidity, temperature, co2);
-	sen63cReadings.co2 = co2;
+
+	if (co2 == 32767) { // CO2 detector doesn't give any data yet
+		sen63cReadings.co2 = NAN;
+	} else sen63cReadings.co2 = co2;
 }
