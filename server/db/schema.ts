@@ -19,8 +19,8 @@ export const measurements = sqliteTable(
 		gasPercentage: real("gas_percentage"),
 		warmingUp: integer("warming_up", { mode: "boolean" }),
 		lux: real("lux"),
-		noiseDbRel: real("noise_db_rel"),
-		dustMgm3: real("dust_mgm3"),
+		noiseLeqDba: real("noise_leq_dba"),
+		noiseLmaxDba: real("noise_lmax_dba"),
 		pm100Ugm3: real("pm10_0_ugm3"),
 		pm25Ugm3: real("pm2_5_ugm3"),
 		pm40Ugm3: real("pm4_0_ugm3"),
@@ -44,8 +44,14 @@ export const measurements = sqliteTable(
 		check("eco2_ppm_range", sql`${sql.raw("eco2_ppm")} IS NULL OR ${sql.raw("eco2_ppm")} >= 0`),
 		check("bvoc_ppm_range", sql`${sql.raw("bvoc_ppm")} IS NULL OR ${sql.raw("bvoc_ppm")} >= 0`),
 		check("lux_range", sql`${sql.raw("lux")} IS NULL OR ${sql.raw("lux")} >= 0`),
-		check("noise_db_rel_range", sql`${sql.raw("noise_db_rel")} IS NULL OR ${sql.raw("noise_db_rel")} >= 0`),
-		check("dust_mgm3_range", sql`${sql.raw("dust_mgm3")} IS NULL OR ${sql.raw("dust_mgm3")} >= 0`),
+		check(
+			"noise_leq_dba_range",
+			sql`${sql.raw("noise_leq_dba")} IS NULL OR ${sql.raw("noise_leq_dba")} >= 0`,
+		),
+		check(
+			"noise_lmax_dba_range",
+			sql`${sql.raw("noise_lmax_dba")} IS NULL OR ${sql.raw("noise_lmax_dba")} >= 0`,
+		),
 		check(
 			"nearby_devices_range",
 			sql`${sql.raw("nearby_devices")} IS NULL OR ${sql.raw("nearby_devices")} >= 0`,

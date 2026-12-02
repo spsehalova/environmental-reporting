@@ -62,7 +62,7 @@ baseElysiaApp
 							`Operators: ${measurementFilterOperatorNames.join(", ")}.\n\n` +
 							"`between` and `in`/`notIn` take an array value; `isNull`/`isNotNull` ignore the value; " +
 							"the rest take a single value. Date/timestamp columns accept ISO 8601 strings.",
-						examples: [JSON.stringify({ room: { eq: "jedalen" }, noiseDbRel: { gt: 80 } })],
+						examples: [JSON.stringify({ room: { eq: "Jedalen" }, noiseLeqDba: { gt: 80 } })],
 					}),
 				),
 				format: t.Optional(

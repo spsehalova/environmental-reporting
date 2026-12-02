@@ -12,8 +12,8 @@ export interface LatestMeasurement {
 	gasPercentage?: number | null;
 	warmingUp?: boolean | null;
 	lux?: number | null;
-	noiseDbRel?: number | null;
-	dustMgm3?: number | null;
+	noiseLeqDba?: number | null;
+	noiseLmaxDba?: number | null;
 	pm10Ugm3?: number | null;
 	pm25Ugm3?: number | null;
 	pm40Ugm3?: number | null;

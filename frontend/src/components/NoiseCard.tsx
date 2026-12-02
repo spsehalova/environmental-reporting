@@ -41,7 +41,7 @@ const BARS: BarSpec[] = [
 ];
 
 export function NoiseCard({ measurement, roomName }: NoiseCardProps) {
-	const noiseDb = measurement.noiseDbRel ?? null;
+	const noiseDb = measurement.noiseLeqDba ?? null;
 	const isLoud = noiseDb != null && noiseDb >= LOUD_THRESHOLD_DB;
 	const activeBars =
 		noiseDb != null ? Math.round((Math.min(Math.max(noiseDb, 0), NOISE_MAX_DB) / NOISE_MAX_DB) * BARS.length) : 0;
@@ -110,7 +110,7 @@ export function NoiseCard({ measurement, roomName }: NoiseCardProps) {
 					icon={volumeIcon}
 					title="Hluk"
 					roomName={roomName}
-					series={[{ key: "noiseDbRel", label: "Hluk", color: "#65DB7C" }]}
+					series={[{ key: "noiseLeqDba", label: "Hluk", color: "#65DB7C" }]}
 					value={noiseDb != null ? Math.round(noiseDb).toString() : "--"}
 					unit="dB"
 					yDomain={{ min: 0, max: NOISE_MAX_DB }}
