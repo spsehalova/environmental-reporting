@@ -12,13 +12,16 @@ interface ModalProps {
  * transform/filter/backdrop-filter (e.g. a card's backdrop-blur) gets its
  * containing block hijacked by that ancestor and clips to its tiny box
  * instead of the screen. #app-root is the top-level scaled wrapper, so the
- * modal still scales correctly with the app's ?zoom= factor.
+ * modal still scales correctly with the app's ?zoom= factor. It must stay a
+ * non-scrolling frame (the page scroller lives inside it), otherwise the
+ * modal would be pinned to page 1 of the scrolled content.
  */
 export function Modal({ onClose, children }: ModalProps) {
 	const portalTarget = document.getElementById("app-root") ?? document.body;
 
 	return createPortal(
 		<div
+			data-modal-open
 			className="fixed inset-0 z-200 flex items-stretch sm:items-center justify-center bg-black/60 sm:p-4 animate-[modal-overlay-in_0.2s_ease-out]"
 			onClick={(e) => {
 				e.stopPropagation();
